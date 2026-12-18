@@ -35,50 +35,87 @@ Sitio web: ${sitioWeb}
 
 console.log(tarjeta);
 
-let hora = 6;
-
-if (hora >= 6 && hora < 12) {
-    console.log("Buenos dias");
-} else if (hora >= 12 && hora < 18) {
-    console.log("Buenas tardes");
-} else {
-    console.log("Buenas noches");
-}
-
-const estado = disponible ? "Disponible para nuevos proyectos" : "No disponible para nuevos proyectos";
-
-console.log(estado);
-
-const nombreContacto = "Sebastian";
-const correoContacto = "sebastian@gmail.com";
-const mensaje = "Estoy interesado en un proyecto.";
-
-let errores = "";
-if (!nombreContacto.trim()) {
-    errores += "El nombre no puede estar vacio.\n";
-}
-
-if (!correoContacto.includes("@") || !correoContacto.includes(".")) {
-    errores += "El correo debe contener @ y punto.\n";
-}
-
-if (mensaje.length < 20) {
-    errores += "El mensaje debe tener al menos 20 caracteres.\n";
-}
-
-let arrobas = 0;
-for (let i = 0; i < correoContacto.length; i++) {
-    if (correoContacto[i] === "@") {
-        arrobas++;
+function obtenerSaludo(hora = 6) {
+    if (hora >= 6 && hora < 12) {
+        return "Buenos dias";
+    } else if (hora >= 12 && hora < 18) {
+        return "Buenas tardes";
+    } else {
+        return "Buenas noches";
     }
 }
 
-if (arrobas !== 1) {
-    errores += "El correo debe tener exactamente una @.\n";
+function validarContacto(nombre, correo, mensaje) {
+    let errores = "";
+    let arrobas = 0;
+
+    if (!nombre.trim()) {
+        errores += "El nombre no puede estar vacio.\n";
+    }
+    if (!correo.includes("@") || !correo.includes(".")) {
+        errores += "El correo debe contener @ y punto.\n";
+    }
+    if (mensaje.length < 20) {
+        errores += "El mensaje debe tener al menos 20 caracteres.\n";
+    }
+    for (let i = 0; i < correo.length; i++) {
+        if (correo[i] === "@") {
+            arrobas++;
+        }
+    }
+    if (arrobas !== 1) {
+        errores += "El correo debe tener exactamente una @.\n";
+    }
+    return errores;
 }
+
+function capitalizar(texto) {
+    if (texto === "") {
+        return "";
+    }
+    let resultado = texto[0].toUpperCase();
+    for (let i = 1; i < texto.length; i++) {
+        resultado += texto[i];
+    }
+    return resultado;
+}
+
+function crearContadorDeVisitas() {
+    let visitas = 0;
+    return () => ++visitas;
+}
+
+let hora = 6;
+
+console.log(obtenerSaludo(hora));
+const estado = disponible ? "Disponible para nuevos proyectos" : "No disponible para nuevos proyectos";
+console.log(estado);
+const nombreContacto = "Sebastian";
+const correoContacto = "sebastian@gmail.com";
+const mensaje = "Estoy interesado en un proyecto.";
+const errores = validarContacto(nombreContacto, correoContacto, mensaje);
 
 if (errores) {
     console.error(errores);
 } else {
     console.info("Mensaje de contacto valido.");
 }
+
+
+console.assert(obtenerSaludo(6) === "Buenos dias");
+console.assert(obtenerSaludo(13) === "Buenas tardes");
+console.assert(validarContacto(nombreContacto, correoContacto, mensaje) === "");
+console.assert(validarContacto("", "correo@@gmail", "Hola") !== "");
+console.assert(capitalizar("sebastian") === "Sebastian");
+console.assert(capitalizar("portafolio") === "Portafolio");
+
+const contadorPrueba = crearContadorDeVisitas();
+
+console.assert(contadorPrueba() === 1);
+console.assert(contadorPrueba() === 2);
+
+const contador = crearContadorDeVisitas();
+
+console.log(`Visita: ${contador()}`);
+console.log(`Visita: ${contador()}`);
+console.log(`Visita: ${contador()}`);
